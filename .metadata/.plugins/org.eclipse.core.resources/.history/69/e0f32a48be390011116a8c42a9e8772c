@@ -1,0 +1,129 @@
+package model;
+
+import java.io.Serializable;
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+import java.util.Date;
+import java.util.List;
+
+
+/**
+ * The persistent class for the rezervacija database table.
+ * 
+ */
+@Entity
+@NamedQuery(name="Rezervacija.findAll", query="SELECT r FROM Rezervacija r")
+public class Rezervacija implements Serializable {
+	private static final long serialVersionUID = 1L;
+
+	@Id
+	@GeneratedValue(strategy=GenerationType.IDENTITY)
+	private int id;
+
+	@Temporal(TemporalType.DATE)
+	@Column(name="datum_do")
+	private Date datumDo;
+
+	@Temporal(TemporalType.DATE)
+	@Column(name="datum_od")
+	private Date datumOd;
+
+	private String status;
+
+	@Column(name="ukupna_cena")
+	private BigDecimal ukupnaCena;
+
+	//bi-directional many-to-one association to Recenzija
+	@OneToMany(mappedBy="rezervacija")
+	private List<Recenzija> recenzijas;
+
+	//bi-directional many-to-one association to Korisnik
+	@ManyToOne
+	private Korisnik korisnik;
+
+	//bi-directional many-to-one association to Soba
+	@ManyToOne
+	private Soba soba;
+
+	public Rezervacija() {
+	}
+
+	public int getId() {
+		return this.id;
+	}
+
+	public void setId(int id) {
+		this.id = id;
+	}
+
+	public Date getDatumDo() {
+		return this.datumDo;
+	}
+
+	public void setDatumDo(Date datumDo) {
+		this.datumDo = datumDo;
+	}
+
+	public Date getDatumOd() {
+		return this.datumOd;
+	}
+
+	public void setDatumOd(Date datumOd) {
+		this.datumOd = datumOd;
+	}
+
+	public String getStatus() {
+		return this.status;
+	}
+
+	public void setStatus(String status) {
+		this.status = status;
+	}
+
+	public BigDecimal getUkupnaCena() {
+		return this.ukupnaCena;
+	}
+
+	public void setUkupnaCena(BigDecimal ukupnaCena) {
+		this.ukupnaCena = ukupnaCena;
+	}
+
+	public List<Recenzija> getRecenzijas() {
+		return this.recenzijas;
+	}
+
+	public void setRecenzijas(List<Recenzija> recenzijas) {
+		this.recenzijas = recenzijas;
+	}
+
+	public Recenzija addRecenzija(Recenzija recenzija) {
+		getRecenzijas().add(recenzija);
+		recenzija.setRezervacija(this);
+
+		return recenzija;
+	}
+
+	public Recenzija removeRecenzija(Recenzija recenzija) {
+		getRecenzijas().remove(recenzija);
+		recenzija.setRezervacija(null);
+
+		return recenzija;
+	}
+
+	public Korisnik getKorisnik() {
+		return this.korisnik;
+	}
+
+	public void setKorisnik(Korisnik korisnik) {
+		this.korisnik = korisnik;
+	}
+
+	public Soba getSoba() {
+		return this.soba;
+	}
+
+	public void setSoba(Soba soba) {
+		this.soba = soba;
+	}
+
+}

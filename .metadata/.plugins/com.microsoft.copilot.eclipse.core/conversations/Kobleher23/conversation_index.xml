@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?><user username="Kobleher23">
+    <conversations>
+        <conversation conversationId="e00535cf-d972-4b93-8759-d16f1c113dba" creationDate="2026-04-16T18:02:33.775608800Z" lastMessageDate="2026-04-16T18:05:33.721900600Z" title="Kakve su ove greske sto dobijem nakon generisanja ..."/>
+        <conversation conversationId="" creationDate="2026-04-16T18:05:33.809914700Z" lastMessageDate="2026-04-16T18:05:33.809914700Z" title=""/>
+        <conversation conversationId="aa94c0d4-a4f4-4879-bfac-ad825e87f9ea" creationDate="2026-04-16T18:25:50.790878600Z" lastMessageDate="2026-04-16T18:28:43.703584600Z" title="Creating a Simple Login Form"/>
+        <conversation conversationId="40924299-0909-4694-8d05-7df12a80f9c5" creationDate="2026-04-20T22:12:03.020735900Z" lastMessageDate="2026-04-20T22:18:20.355383100Z" title="Understanding GlobalBindingInitializer in Spring MVC"/>
+        <conversation conversationId="c778c8f0-55cf-4e2f-a299-0d1289329b3a" creationDate="2026-04-21T22:49:46.334037400Z" lastMessageDate="2026-04-21T23:26:54.894183100Z" title="Troubleshooting 'Explain Query' Text in Eclipse"/>
+    </conversations>
+</user>

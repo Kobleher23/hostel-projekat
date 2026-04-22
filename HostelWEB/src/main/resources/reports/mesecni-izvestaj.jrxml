@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports
+                                  http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="mesecni-izvestaj"
+              pageWidth="595"
+              pageHeight="842"
+              leftMargin="20"
+              rightMargin="20"
+              topMargin="20"
+              bottomMargin="20"
+              columnWidth="555"
+              whenNoDataType="NoDataSection">
+
+    <!-- ===== STILOVI ===== -->
+    <style name="Title"       fontSize="17" isBold="true"  forecolor="#2C3E50"/>
+    <style name="Subtitle"    fontSize="11"                forecolor="#7F8C8D"/>
+    <style name="ColHeader"   fontSize="9"  isBold="true"  forecolor="#FFFFFF"/>
+    <style name="Detail"      fontSize="9"                 forecolor="#2C3E50"/>
+    <style name="Bold9"       fontSize="9"  isBold="true"  forecolor="#2C3E50"/>
+    <style name="GroupHeader" fontSize="10" isBold="true"  forecolor="#FFFFFF"/>
+    <style name="GrandTotal"  fontSize="11" isBold="true"  forecolor="#2C3E50"/>
+
+    <!-- ===== PARAMETRI ===== -->
+    <parameter name="NAZIV_MESECA" class="java.lang.String"/>
+
+    <!-- ===== POLJA (moraju da odgovaraju getter metodama u IzvestajStavkaDTO) ===== -->
+    <field name="brojSobe"        class="java.lang.String"/>
+    <field name="korisnikIme"     class="java.lang.String"/>
+    <field name="korisnikPrezime" class="java.lang.String"/>
+    <field name="datumOdStr"      class="java.lang.String"/>
+    <field name="datumDoStr"      class="java.lang.String"/>
+    <field name="brNoci"          class="java.lang.Long"/>
+    <field name="ukupnaCena"      class="java.math.BigDecimal"/>
+
+    <!-- ===== PROMENLJIVE ===== -->
+    <!-- Zbir po sobi — resetuje se kad se promeni grupa SobaGroup -->
+    <variable name="subtotalSoba" class="java.math.BigDecimal"
+              resetType="Group" resetGroup="SobaGroup" calculation="Sum">
+        <variableExpression><![CDATA[$F{ukupnaCena}]]></variableExpression>
+        <initialValueExpression><![CDATA[java.math.BigDecimal.ZERO]]></initialValueExpression>
+    </variable>
+
+    <!-- Ukupan zbir svih rezervacija -->
+    <variable name="grandTotal" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA[$F{ukupnaCena}]]></variableExpression>
+        <initialValueExpression><![CDATA[java.math.BigDecimal.ZERO]]></initialValueExpression>
+    </variable>
+
+    <!-- ===== GRUPA PO SOBI ===== -->
+    <group name="SobaGroup">
+        <groupExpression><![CDATA[$F{brojSobe}]]></groupExpression>
+
+        <!-- Zaglavlje grupe: plavi baner sa imenom sobe -->
+        <groupHeader>
+            <band height="22">
+                <rectangle>
+                    <reportElement x="0" y="0" width="555" height="22" backcolor="#2980B9"/>
+                    <graphicElement><pen lineWidth="0.0"/></graphicElement>
+                </rectangle>
+                <textField>
+                    <reportElement x="8" y="4" width="350" height="14" style="GroupHeader"/>
+                    <textFieldExpression><![CDATA["Soba:  " + $F{brojSobe}]]></textFieldExpression>
+                </textField>
+            </band>
+        </groupHeader>
+
+        <!-- Podnožje grupe: zbir za tu sobu -->
+        <groupFooter>
+            <band height="22">
+                <rectangle>
+                    <reportElement x="0" y="0" width="555" height="22" backcolor="#D6EAF8"/>
+                    <graphicElement><pen lineWidth="0.0"/></graphicElement>
+                </rectangle>
+                <staticText>
+                    <reportElement x="0" y="4" width="388" height="14" style="Bold9"/>
+                    <textElement textAlignment="Right"/>
+                    <text><![CDATA[Ukupno za sobu:]]></text>
+                </staticText>
+                <textField pattern="#,##0.00 RSD">
+                    <reportElement x="393" y="4" width="157" height="14" style="Bold9"/>
+                    <textElement textAlignment="Right"/>
+                    <textFieldExpression><![CDATA[$V{subtotalSoba}]]></textFieldExpression>
+                </textField>
+            </band>
+        </groupFooter>
+    </group>
+
+    <!-- ===== NASLOV (prikazuje se jednom na početku) ===== -->
+    <title>
+        <band height="75">
+            <line>
+                <reportElement x="0" y="0" width="555" height="1" forecolor="#2C3E50"/>
+            </line>
+            <staticText>
+                <reportElement x="0" y="10" width="555" height="26" style="Title"/>
+                <textElement textAlignment="Center"/>
+                <text><![CDATA[Mesečni finansijski izveštaj]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="40" width="555" height="16" style="Subtitle"/>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA["Period: " + $P{NAZIV_MESECA}]]></textFieldExpression>
+            </textField>
+            <line>
+                <reportElement x="0" y="62" width="555" height="1" forecolor="#BDC3C7"/>
+            </line>
+        </band>
+    </title>
+
+    <!-- ===== ZAGLAVLJE KOLONA ===== -->
+    <columnHeader>
+        <band height="25">
+            <rectangle>
+                <reportElement x="0" y="0" width="555" height="25" backcolor="#2C3E50"/>
+                <graphicElement><pen lineWidth="0.0"/></graphicElement>
+            </rectangle>
+            <staticText>
+                <reportElement x="5" y="6" width="150" height="14" style="ColHeader"/>
+                <text><![CDATA[Korisnik]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="155" y="6" width="90" height="14" style="ColHeader"/>
+                <text><![CDATA[Datum od]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="245" y="6" width="90" height="14" style="ColHeader"/>
+                <text><![CDATA[Datum do]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="335" y="6" width="60" height="14" style="ColHeader"/>
+                <textElement textAlignment="Center"/>
+                <text><![CDATA[Br. noći]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="395" y="6" width="155" height="14" style="ColHeader"/>
+                <textElement textAlignment="Right"/>
+                <text><![CDATA[Ukupna cena]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <!-- ===== RED PODATAKA ===== -->
+    <detail>
+        <band height="20">
+            <!-- Svaki parni red dobija svetliju pozadinu -->
+            <rectangle>
+                <reportElement x="0" y="0" width="555" height="20" backcolor="#F2F3F4">
+                    <printWhenExpression><![CDATA[$V{REPORT_COUNT} % 2 == 0]]></printWhenExpression>
+                </reportElement>
+                <graphicElement><pen lineWidth="0.0"/></graphicElement>
+            </rectangle>
+
+            <textField>
+                <reportElement x="5" y="3" width="145" height="14" style="Detail"/>
+                <textFieldExpression><![CDATA[$F{korisnikIme} + " " + $F{korisnikPrezime}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="155" y="3" width="90" height="14" style="Detail"/>
+                <textFieldExpression><![CDATA[$F{datumOdStr}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="245" y="3" width="90" height="14" style="Detail"/>
+                <textFieldExpression><![CDATA[$F{datumDoStr}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="335" y="3" width="60" height="14" style="Detail"/>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA[$F{brNoci}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0.00 RSD">
+                <reportElement x="395" y="3" width="155" height="14" style="Detail"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[$F{ukupnaCena}]]></textFieldExpression>
+            </textField>
+
+            <!-- Linija ispod svakog reda -->
+            <line>
+                <reportElement x="0" y="19" width="555" height="1" forecolor="#E5E8E8"/>
+            </line>
+        </band>
+    </detail>
+
+    <!-- ===== UKUPAN ZBIR NA KRAJU ===== -->
+    <summary>
+        <band height="45">
+            <line>
+                <reportElement x="0" y="8" width="555" height="2" forecolor="#2C3E50"/>
+            </line>
+            <staticText>
+                <reportElement x="0" y="18" width="388" height="18" style="GrandTotal"/>
+                <textElement textAlignment="Right"/>
+                <text><![CDATA[UKUPAN PRIHOD ZA MESEC:]]></text>
+            </staticText>
+            <textField pattern="#,##0.00 RSD">
+                <reportElement x="393" y="18" width="157" height="18" style="GrandTotal"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[$V{grandTotal}]]></textFieldExpression>
+            </textField>
+        </band>
+    </summary>
+
+    <!-- ===== PORUKA KAD NEMA PODATAKA ===== -->
+    <noData>
+        <band height="60">
+            <line>
+                <reportElement x="0" y="0" width="555" height="1" forecolor="#BDC3C7"/>
+            </line>
+            <staticText>
+                <reportElement x="0" y="18" width="555" height="20" style="Subtitle"/>
+                <textElement textAlignment="Center"/>
+                <text><![CDATA[Nema potvrđenih rezervacija za odabrani period.]]></text>
+            </staticText>
+        </band>
+    </noData>
+
+</jasperReport>

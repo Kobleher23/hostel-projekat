@@ -1,0 +1,75 @@
+package model;
+
+import java.io.Serializable;
+import jakarta.persistence.*;
+import java.sql.Timestamp;
+
+
+/**
+ * The persistent class for the recenzija database table.
+ * 
+ */
+@Entity
+@NamedQuery(name="Recenzija.findAll", query="SELECT r FROM Recenzija r")
+public class Recenzija implements Serializable {
+	private static final long serialVersionUID = 1L;
+
+	@Id
+	@GeneratedValue(strategy=GenerationType.IDENTITY)
+	private int id;
+
+	@Lob
+	private String komentar;
+
+	private int ocena;
+
+	private Timestamp vreme;
+
+	//bi-directional many-to-one association to Rezervacija
+	@ManyToOne
+	private Rezervacija rezervacija;
+
+	public Recenzija() {
+	}
+
+	public int getId() {
+		return this.id;
+	}
+
+	public void setId(int id) {
+		this.id = id;
+	}
+
+	public String getKomentar() {
+		return this.komentar;
+	}
+
+	public void setKomentar(String komentar) {
+		this.komentar = komentar;
+	}
+
+	public int getOcena() {
+		return this.ocena;
+	}
+
+	public void setOcena(int ocena) {
+		this.ocena = ocena;
+	}
+
+	public Timestamp getVreme() {
+		return this.vreme;
+	}
+
+	public void setVreme(Timestamp vreme) {
+		this.vreme = vreme;
+	}
+
+	public Rezervacija getRezervacija() {
+		return this.rezervacija;
+	}
+
+	public void setRezervacija(Rezervacija rezervacija) {
+		this.rezervacija = rezervacija;
+	}
+
+}

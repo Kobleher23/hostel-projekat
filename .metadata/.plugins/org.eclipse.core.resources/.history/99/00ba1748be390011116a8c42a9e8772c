@@ -1,0 +1,76 @@
+package model;
+
+import java.io.Serializable;
+import jakarta.persistence.*;
+import java.sql.Timestamp;
+
+
+/**
+ * The persistent class for the poruka database table.
+ * 
+ */
+@Entity
+@NamedQuery(name="Poruka.findAll", query="SELECT p FROM Poruka p")
+public class Poruka implements Serializable {
+	private static final long serialVersionUID = 1L;
+
+	@Id
+	@GeneratedValue(strategy=GenerationType.IDENTITY)
+	private int id;
+
+	@Column(name="posiljalac_tip")
+	private String posiljalacTip;
+
+	@Lob
+	private String tekst;
+
+	private Timestamp vreme;
+
+	//bi-directional many-to-one association to Korisnik
+	@ManyToOne
+	private Korisnik korisnik;
+
+	public Poruka() {
+	}
+
+	public int getId() {
+		return this.id;
+	}
+
+	public void setId(int id) {
+		this.id = id;
+	}
+
+	public String getPosiljalacTip() {
+		return this.posiljalacTip;
+	}
+
+	public void setPosiljalacTip(String posiljalacTip) {
+		this.posiljalacTip = posiljalacTip;
+	}
+
+	public String getTekst() {
+		return this.tekst;
+	}
+
+	public void setTekst(String tekst) {
+		this.tekst = tekst;
+	}
+
+	public Timestamp getVreme() {
+		return this.vreme;
+	}
+
+	public void setVreme(Timestamp vreme) {
+		this.vreme = vreme;
+	}
+
+	public Korisnik getKorisnik() {
+		return this.korisnik;
+	}
+
+	public void setKorisnik(Korisnik korisnik) {
+		this.korisnik = korisnik;
+	}
+
+}
